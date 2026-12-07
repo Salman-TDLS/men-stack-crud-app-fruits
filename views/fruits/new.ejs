@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add a Fruit</title>
+    <link rel="stylesheet" href="/style.css">
+  </head>
+  <body>
+    <%- include('../partials/nav.ejs') %>
+    <h1>Add a Fruit</h1>
+    <form action="/fruits" method="POST">
+      <label for="name">Fruit name:</label>
+      <input type="text" id="name" name="name" required>
+
+      <label for="image">Image URL:</label>
+      <input type="url" id="image" name="image" required>
+
+      <div>
+        <input type="checkbox" id="is-ready" name="isReadyToEat">
+        <label for="is-ready">Ready to eat?</label>
+      </div>
+
+      <button type="submit">Add Fruit</button>
+    </form>
+  </body>
+</html>
