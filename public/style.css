@@ -67,3 +67,9 @@ button {
   height: 150px;
   object-fit: cover;
 }
+
+.fruit-photo {
+  width: 360px;
+  height: 260px;
+  object-fit: cover;
+}
