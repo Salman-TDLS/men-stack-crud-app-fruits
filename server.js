@@ -4,6 +4,7 @@ const dotenv = require('dotenv')
 dotenv.config()
 const mongoose = require('mongoose')
 const morgan = require('morgan')
+const methodOverride = require('method-override')
 const app = express()
 const Fruit = require('./models/fruit.js')
 
@@ -18,6 +19,7 @@ mongoose.connect(process.env.MONGODB_URI).catch((error) => {
 
 app.use(morgan('dev'))
 app.use(express.urlencoded({ extended: false }))
+app.use(methodOverride('_method'))
 app.use(express.static('public'))
 
 app.get('/', (req, res) => {
@@ -26,6 +28,11 @@ app.get('/', (req, res) => {
 
 app.get('/fruits/new', (req, res) => {
   res.render('fruits/new.ejs')
+})
+
+app.get('/fruits/:fruitId/edit', async (req, res) => {
+  const foundFruit = await Fruit.findById(req.params.fruitId)
+  res.render('fruits/edit.ejs', { fruit: foundFruit })
 })
 
 app.get('/fruits/:fruitId', async (req, res) => {
@@ -53,6 +60,16 @@ app.post('/fruits', async (req, res) => {
 })
 
 app.use(express.urlencoded({ extended: false }))
+
+app.post('/fruits/:fruitId/edit', (req, res) => {
+  console.log(req.body)
+  res.type('text/plain').send(`Edited fruit: ${req.params.fruitId}`)
+})
+
+app.delete('/fruits/:fruitId', async (req, res) => {
+  await Fruit.findByIdAndDelete(req.params.fruitId)
+  res.redirect('/fruits')
+})
 
 app.listen(3000, () => {
   console.log('Listening on port 3000')
